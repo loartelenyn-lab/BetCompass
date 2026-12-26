@@ -1,0 +1,125 @@
+/* css/components.css */
+
+/* Fondos animados compartidos */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.glow-1 { width: 480px; height: 480px; background: #2563eb; top: -150px; left: -120px; }
+.glow-2 { width: 420px; height: 420px; background: #7c3aed; bottom: -140px; right: -100px; animation-delay: -4s; }
+.glow-3 { width: 320px; height: 320px; background: #059669; top: 40%; left: 55%; opacity: 0.35; animation-delay: -8s; }
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, -30px) scale(1.08); }
+  100% { transform: translate(-30px, 30px) scale(0.96); }
+}
+
+/* Brújula animada compartida */
+.compass-wrapper { position: relative; display: grid; place-items: center; }
+.compass-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(96, 165, 250, 0.35);
+  animation: spin 18s linear infinite;
+}
+.compass-ring.ring-2 {
+  inset: -10px;
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  animation: spinReverse 24s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinReverse { to { transform: rotate(-360deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { left: -100%; }
+  55%  { left: 130%; }
+  100% { left: 130%; }
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Tarjetas y badges */
+.card {
+  background: var(--card-glass);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge.pending { background: #f59e0b22; color: var(--amber); }
+.badge.won     { background: #22c55e22; color: var(--green); }
+.badge.lost    { background: #ef444422; color: var(--red); }
+.badge.void    { background: #94a3b822; color: var(--muted); }
+
+/* Botones */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow 0.25s;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.55);
+}
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.btn-primary.btn-large {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.btn-primary.btn-large::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3.2s infinite;
+}
+.cta-arrow { display: inline-block; transition: transform 0.2s ease; }
+.btn-primary.btn-large:hover .cta-arrow { transform: translateX(4px); }

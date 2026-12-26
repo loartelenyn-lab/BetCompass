@@ -1,0 +1,462 @@
+/* ============================================================
+   css/settle.css — Liquidar Apuestas (layout actualizado)
+   ============================================================ */
+
+.settle-page {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: viewIn 0.4s ease both;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.settle-bg {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 0;
+}
+.settle-bg .glow-1 {
+  width: 420px; height: 420px;
+  background: #2563eb;
+  top: -180px; left: -140px;
+  opacity: 0.25;
+}
+.settle-bg .glow-2 {
+  width: 380px; height: 380px;
+  background: #7c3aed;
+  bottom: -160px; right: -120px;
+  opacity: 0.22;
+  animation-delay: -5s;
+}
+
+.settle-inner { position: relative; z-index: 1; }
+
+.settle-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.settle-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+.settle-subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 0.25rem; }
+
+/* Fila superior: filtros a la izquierda + resumen a la derecha */
+.settle-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+/* Panel de filtros */
+.settle-filters-panel {
+  position: relative;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 1.35rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+  animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.settle-filters-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.65), transparent);
+  pointer-events: none;
+}
+
+.settle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-chip {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: rgba(2, 6, 23, 0.55);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.filter-chip:hover {
+  color: var(--text);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+.filter-chip.active {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+.filter-chip .chip-count {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Tarjetas genéricas */
+.settle-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 1.35rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+  animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.settle-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.65), transparent);
+  pointer-events: none;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Lista de apuestas (debajo, a todo el ancho en grid) */
+.settle-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.65rem;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.settle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s;
+  animation: fadeUp 0.35s ease both;
+}
+.settle-item:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(30, 41, 59, 0.55);
+  transform: translateY(-1px);
+}
+.settle-item.selected {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.settle-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.settle-item-info strong {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.settle-item-info span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.settle-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+.settle-item-amount {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Panel resumen (ticket superior derecho) */
+.settle-summary {
+  position: relative;
+  top: 0;
+}
+.settle-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.settle-summary-head h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.settle-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.settle-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+}
+.settle-detail-row span { color: var(--muted); }
+.settle-detail-row strong { color: var(--text); text-align: right; }
+
+.settle-sel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1rem;
+}
+.settle-sel-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  background: rgba(2, 6, 23, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+.settle-sel-item span { color: #cbd5e1; }
+.settle-sel-item em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* 4 botones de decisión */
+.settle-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.settle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+}
+.settle-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.settle-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.settle-btn.won {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+.settle-btn.won:hover:not(:disabled) { box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35); }
+
+.settle-btn.lost {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.settle-btn.lost:hover:not(:disabled) { box-shadow: 0 8px 22px rgba(239, 68, 68, 0.35); }
+
+.settle-btn.void {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+}
+.settle-btn.void:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(148, 163, 184, 0.25); }
+
+.settle-btn.pending {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+}
+.settle-btn.pending:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); }
+
+.settle-msg {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  text-align: center;
+  animation: fadeUp 0.25s ease both;
+}
+.settle-msg.ok {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+}
+.settle-msg.err {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.settle-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 2rem 1rem;
+}
+
+.settle-closure-warning {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  .settle-top-grid { grid-template-columns: 1fr; }
+  .settle-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .settle-actions { grid-template-columns: 1fr; }
+}
+/* Detalle completo de la apuesta seleccionada */
+.settle-subline {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.settle-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.settle-detail-cell {
+  background: rgba(2, 6, 23, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.settle-detail-cell.span-2 { grid-column: span 2; }
+.cell-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.cell-value {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 700;
+}
+.cell-value.green { color: #22c55e; }
+
+/* Lista de pendientes (selector encima) */
+.settle-pending-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.settle-pick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 11px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s;
+}
+.settle-pick-item:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(30, 41, 59, 0.55);
+  transform: translateY(-1px);
+}
+.settle-pick-item.selected {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.settle-pick-info { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.settle-pick-info strong {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.settle-pick-info span { font-size: 0.72rem; color: var(--muted); }
+
+/* Lista de liquidadas */
+.settle-settled-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.6rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.settle-settled-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 11px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  animation: fadeUp 0.35s ease both;
+}
+.settle-result {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.settle-result.up { color: #22c55e; }
+.settle-result.down { color: #ef4444; }
+
+@media (max-width: 600px) {
+  .settle-detail-grid { grid-template-columns: 1fr; }
+  .settle-detail-cell.span-2 { grid-column: span 1; }
+}
